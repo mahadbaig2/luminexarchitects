@@ -92,10 +92,10 @@ export function SiteHeader() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 h-[72px] transition-[background-color,color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed inset-x-0 top-0 z-40 h-[72px] bg-charcoal text-[#FAF8F4] transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isTransparent
-            ? "border-b border-transparent bg-gradient-to-b from-charcoal/55 to-transparent text-[#FAF8F3]"
-            : "border-b lx-hairline bg-paper/95 text-ink backdrop-blur-md"
+            ? "border-b border-transparent"
+            : "border-b lx-hairline-dark"
         }`}
       >
         <div className="lx-container flex h-full items-center justify-between gap-6">
@@ -104,7 +104,7 @@ export function SiteHeader() {
             aria-label={SITE_CONFIG.name}
             className="group inline-flex items-center"
           >
-            <BrandLogo variant={isTransparent ? "light" : "dark"} size="sm" />
+            <BrandLogo variant="light" size="sm" seamless />
           </Link>
 
           <nav
@@ -123,8 +123,8 @@ export function SiteHeader() {
                   aria-current={isActive ? "page" : undefined}
                   className={`relative py-1 text-sm font-medium tracking-[-0.01em] transition-opacity duration-150 ${
                     isActive
-                      ? "opacity-100"
-                      : "opacity-80 hover:opacity-100"
+                      ? "text-[#FAF8F4] opacity-100"
+                      : "text-[#FAF8F4]/80 hover:text-[#FAF8F4]"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -136,9 +136,7 @@ export function SiteHeader() {
                         duration: MOTION_DURATION.micro,
                         ease: MOTION_EASE.enter,
                       }}
-                      className={`absolute inset-x-0 -bottom-0.5 h-[2px] ${
-                        isTransparent ? "bg-gold-light" : "bg-gold-deep"
-                      }`}
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-gold-light"
                     />
                   ) : null}
                 </Link>
@@ -149,11 +147,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-3">
             <Link
               href={SITE_CONFIG.cta.href}
-              className={`hidden items-center gap-1.5 rounded-[2px] px-4 py-2 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] sm:inline-flex ${
-                isTransparent
-                  ? "bg-gold text-charcoal hover:bg-gold-light"
-                  : "bg-charcoal text-[#FAF8F4] hover:bg-gold-deep"
-              }`}
+              className="hidden items-center gap-1.5 rounded-[2px] bg-gold px-4 py-2 text-sm font-medium text-charcoal transition-[background-color,color,transform] duration-150 hover:bg-gold-light active:scale-[0.98] sm:inline-flex"
             >
               <span>{SITE_CONFIG.cta.label}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -166,11 +160,7 @@ export function SiteHeader() {
               aria-controls="mobile-navigation-drawer"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setMenuOpen(true)}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-[2px] border transition-colors md:hidden ${
-                isTransparent
-                  ? "border-[#FAF8F3]/30 text-[#FAF8F3] hover:bg-[#FAF8F3]/10"
-                  : "lx-hairline text-ink hover:bg-charcoal/5"
-              }`}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border lx-hairline-dark text-[#FAF8F4] transition-colors hover:bg-white/10 md:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>

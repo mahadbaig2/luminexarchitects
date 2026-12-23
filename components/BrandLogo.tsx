@@ -4,17 +4,26 @@ import { SITE_CONFIG } from "@/lib/site-config";
 interface BrandLogoProps {
   variant?: "light" | "dark";
   size?: "sm" | "lg";
+  seamless?: boolean;
 }
 
-export function BrandLogo({ variant = "dark", size = "sm" }: BrandLogoProps) {
+export function BrandLogo({
+  variant = "dark",
+  size = "sm",
+  seamless = false,
+}: BrandLogoProps) {
   const isLightText = variant === "light";
-  const imgSize = size === "lg" ? 64 : 40;
+  const imgSize = size === "lg" ? 64 : 42;
 
   return (
     <span className="inline-flex items-center gap-3">
       <span
-        className={`relative shrink-0 overflow-hidden rounded-[2px] border ${
-          isLightText ? "border-gold/45" : "border-ink/15"
+        className={`relative shrink-0 overflow-hidden rounded-[2px] ${
+          seamless
+            ? "border-0"
+            : isLightText
+              ? "border border-gold/45"
+              : "border border-ink/15"
         } bg-charcoal`}
         style={{ width: imgSize, height: imgSize }}
       >
