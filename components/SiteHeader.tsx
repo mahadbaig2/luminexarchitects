@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { MOTION_DURATION, MOTION_EASE } from "@/lib/motion";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -15,6 +17,7 @@ export function SiteHeader() {
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
 
   // Observe hero sentinel on Home to switch header tone at section boundary
   useEffect(() => {
@@ -131,8 +134,13 @@ export function SiteHeader() {
                 >
                   <span>{item.label}</span>
                   {isActive ? (
-                    <span
+                    <motion.span
+                      layoutId="active-nav-underline"
                       aria-hidden="true"
+                      transition={{
+                        duration: MOTION_DURATION.micro,
+                        ease: MOTION_EASE.enter,
+                      }}
                       className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-current"
                     />
                   ) : null}
@@ -144,7 +152,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-3">
             <Link
               href={SITE_CONFIG.cta.href}
-              className={`hidden items-center gap-1.5 rounded-[2px] px-4 py-2 text-sm font-medium transition-colors duration-150 sm:inline-flex ${
+              className={`hidden items-center gap-1.5 rounded-[2px] px-4 py-2 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] sm:inline-flex ${
                 isTransparent
                   ? "bg-[#FAF8F3] text-charcoal hover:bg-[#EAE5DA]"
                   : "bg-charcoal text-[#FAF8F3] hover:bg-olive-strong"
@@ -174,95 +182,114 @@ export function SiteHeader() {
       </header>
 
       {/* Mobile Full-Height Drawer */}
-      {menuOpen ? (
-        <div
-          id="mobile-navigation-drawer"
-          ref={drawerRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site navigation"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-charcoal text-[#FAF8F3] md:hidden"
-        >
-          <div className="lx-container flex h-[72px] items-center justify-between border-b lx-hairline-dark">
-            <Link
-              href="/"
-              onClick={() => setMenuOpen(false)}
-              className="text-lg font-semibold tracking-[-0.02em]"
-            >
-              {SITE_CONFIG.name}
-            </Link>
-            <button
-              ref={closeBtnRef}
-              type="button"
-              aria-label="Close navigation menu"
-              onClick={() => {
-                setMenuOpen(false);
-                openerRef.current?.focus();
-              }}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border lx-hairline-dark text-[#FAF8F3] hover:bg-white/10"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <nav
-            aria-label="Mobile navigation"
-            className="lx-container flex flex-1 flex-col justify-center gap-5 py-8"
+      <AnimatePresence>
+        {menuOpen ? (
+          <motion.div
+            id="mobile-navigation-drawer"
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            initial={prefersReduced ? false : { opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -10 }}
+            transition={{
+              duration: MOTION_DURATION.component,
+              ease: MOTION_EASE.enter,
+            }}
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-charcoal text-[#FAF8F3] md:hidden"
           >
-            {SITE_CONFIG.nav.map((item, idx) => {
-              const isActive =
-                pathname === item.href ||
-                pathname.startsWith(`${item.href}/`);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                  className="group flex items-baseline justify-between border-b lx-hairline-dark pb-4 text-3xl font-medium tracking-[-0.025em]"
-                >
-                  <span>{item.label}</span>
-                  <span className="font-mono text-xs text-[#FAF8F3]/60">
-                    0{idx + 1}
-                  </span>
-                </Link>
-              );
-            })}
-
-            <div className="pt-4">
+            <div className="lx-container flex h-[72px] items-center justify-between border-b lx-hairline-dark">
               <Link
-                href={SITE_CONFIG.cta.href}
+                href="/"
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#FAF8F3] px-5 py-3.5 text-base font-medium text-charcoal transition-colors hover:bg-[#EAE5DA]"
+                className="text-lg font-semibold tracking-[-0.02em]"
               >
-                <span>{SITE_CONFIG.cta.label}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                {SITE_CONFIG.name}
               </Link>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openerRef.current?.focus();
+                }}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border lx-hairline-dark text-[#FAF8F3] transition-colors hover:bg-white/10 active:scale-[0.96]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
             </div>
-          </nav>
 
-          <div className="lx-container border-t lx-hairline-dark py-6 text-sm text-[#FAF8F3]/80">
-            <p className="mb-2 text-xs uppercase tracking-[0.12em] text-[#FAF8F3]/55">
-              {SITE_CONFIG.location.full}
-            </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              <a
-                href={SITE_CONFIG.contact.phoneHref}
-                className="underline-offset-4 hover:underline"
-              >
-                {SITE_CONFIG.contact.phoneDisplay}
-              </a>
-              <a
-                href={SITE_CONFIG.contact.emailHref}
-                className="underline-offset-4 hover:underline"
-              >
-                {SITE_CONFIG.contact.email}
-              </a>
+            <nav
+              aria-label="Mobile navigation"
+              className="lx-container flex flex-1 flex-col justify-center gap-5 py-8"
+            >
+              {SITE_CONFIG.nav.map((item, idx) => {
+                const isActive =
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
+
+                return (
+                  <motion.div
+                    key={item.href}
+                    initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: MOTION_DURATION.component,
+                      delay: prefersReduced ? 0 : 0.05 + idx * 0.05,
+                      ease: MOTION_EASE.enter,
+                    }}
+                  >
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      className="group flex items-baseline justify-between border-b lx-hairline-dark pb-4 text-3xl font-medium tracking-[-0.025em]"
+                    >
+                      <span>{item.label}</span>
+                      <span className="font-mono text-xs text-[#FAF8F3]/60">
+                        0{idx + 1}
+                      </span>
+                    </Link>
+                  </motion.div>
+                );
+              })}
+
+              <div className="pt-4">
+                <Link
+                  href={SITE_CONFIG.cta.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-[2px] bg-[#FAF8F3] px-5 py-3.5 text-base font-medium text-charcoal transition-colors hover:bg-[#EAE5DA] active:scale-[0.99]"
+                >
+                  <span>{SITE_CONFIG.cta.label}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </nav>
+
+            <div className="lx-container border-t lx-hairline-dark py-6 text-sm text-[#FAF8F3]/80">
+              <p className="mb-2 text-xs uppercase tracking-[0.12em] text-[#FAF8F3]/55">
+                {SITE_CONFIG.location.full}
+              </p>
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
+                <a
+                  href={SITE_CONFIG.contact.phoneHref}
+                  className="underline-offset-4 hover:underline"
+                >
+                  {SITE_CONFIG.contact.phoneDisplay}
+                </a>
+                <a
+                  href={SITE_CONFIG.contact.emailHref}
+                  className="underline-offset-4 hover:underline"
+                >
+                  {SITE_CONFIG.contact.email}
+                </a>
+              </div>
             </div>
-          </div>
-        </div>
-      ) : null}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }

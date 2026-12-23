@@ -184,35 +184,50 @@ body {
 
 @keyframes lx-hero-media-settle {
   from {
-    transform: scale(1.035);
+    transform: scale(1.055);
   }
   to {
     transform: scale(1);
   }
 }
 
+@keyframes lx-scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 .lx-hero-line {
   display: inline-block;
-  animation: lx-hero-line-in 680ms var(--ease-enter) both;
+  animation: lx-hero-line-in 760ms var(--ease-enter) both;
 }
 
 .lx-hero-line-delay {
-  animation-delay: 85ms;
+  animation-delay: 95ms;
 }
 
 .lx-hero-sub {
-  animation: lx-hero-fade-up 560ms var(--ease-enter) 210ms both;
+  animation: lx-hero-fade-up 600ms var(--ease-enter) 230ms both;
 }
 
 .lx-hero-media {
-  animation: lx-hero-media-settle 950ms var(--ease-enter) both;
+  animation: lx-hero-media-settle 1100ms var(--ease-enter) both;
+}
+
+.lx-scroll-cue-icon {
+  animation: lx-scroll-cue 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lx-hero-line,
   .lx-hero-line-delay,
   .lx-hero-sub,
-  .lx-hero-media {
+  .lx-hero-media,
+  .lx-scroll-cue-icon {
     animation: none;
     transform: none;
     opacity: 1;

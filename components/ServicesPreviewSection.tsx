@@ -56,11 +56,11 @@ export function ServicesPreviewSection({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.slug}
-                    initial={prefersReduced ? false : { opacity: 0.35 }}
-                    animate={{ opacity: 1 }}
-                    exit={prefersReduced ? undefined : { opacity: 0.35 }}
+                    initial={prefersReduced ? false : { opacity: 0.25, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={prefersReduced ? undefined : { opacity: 0.25 }}
                     transition={{
-                      duration: MOTION_DURATION.micro,
+                      duration: MOTION_DURATION.component,
                       ease: MOTION_EASE.enter,
                     }}
                     className="h-full w-full"
@@ -99,14 +99,17 @@ export function ServicesPreviewSection({
                   onFocus={() => setActiveIndex(index)}
                   className="group relative block py-7 pl-4 transition-colors duration-150 hover:bg-plaster/60 focus-visible:bg-plaster/60 sm:py-9 sm:pl-6"
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`absolute bottom-6 left-0 top-6 w-[2px] transition-opacity duration-200 ${
-                      isActive
-                        ? "bg-olive opacity-100"
-                        : "bg-ink/20 opacity-0 group-hover:opacity-60"
-                    }`}
-                  />
+                  {isActive ? (
+                    <motion.span
+                      layoutId="active-service-rule"
+                      aria-hidden="true"
+                      transition={{
+                        duration: MOTION_DURATION.micro,
+                        ease: MOTION_EASE.enter,
+                      }}
+                      className="absolute bottom-6 left-0 top-6 w-[2px] bg-olive"
+                    />
+                  ) : null}
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-2">
                       <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">

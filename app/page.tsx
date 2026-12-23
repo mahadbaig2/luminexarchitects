@@ -8,6 +8,7 @@ import { HeroToWorkTransition } from "@/components/HeroToWorkTransition";
 import { SelectedWorkSection } from "@/components/SelectedWorkSection";
 import { ServicesPreviewSection } from "@/components/ServicesPreviewSection";
 import { ClosingInquiryPanel } from "@/components/ClosingInquiryPanel";
+import { ImageMaskReveal, RevealBlock } from "@/components/MotionPrimitives";
 
 export default function HomePage() {
   const publishedProjects = getPublishedProjects();
@@ -115,7 +116,7 @@ export default function HomePage() {
                 aria-label="Scroll to studio approach and selected work"
                 className="lx-hero-sub inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FAF8F3]/35 text-[#FAF8F3] transition-colors hover:bg-[#FAF8F3]/15"
               >
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                <ArrowDown className="lx-scroll-cue-icon h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -143,18 +144,20 @@ export default function HomePage() {
         <div className="lx-container">
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-8 lg:grid-cols-12 lg:gap-14">
             <div className="md:col-span-4 lg:col-span-6">
-              <ArchitecturalImage
-                src="/images/service-architecture.jpg"
-                alt="Warm textured plaster, dark anodized aluminum frame, and oak timber threshold detail."
-                width={1600}
-                height={1200}
-                sizes="(max-width: 1024px) 100vw, 48vw"
-                containerClassName="aspect-[4/3] w-full rounded-[2px]"
-                badge="Prototype material detail"
-              />
+              <ImageMaskReveal className="rounded-[2px]">
+                <ArchitecturalImage
+                  src="/images/service-architecture.jpg"
+                  alt="Warm textured plaster, dark anodized aluminum frame, and oak timber threshold detail."
+                  width={1600}
+                  height={1200}
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  containerClassName="aspect-[4/3] w-full rounded-[2px]"
+                  badge="Prototype material detail"
+                />
+              </ImageMaskReveal>
             </div>
 
-            <div className="space-y-6 md:col-span-4 lg:col-span-6">
+            <RevealBlock className="space-y-6 md:col-span-4 lg:col-span-6">
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
                 The Studio
               </p>
@@ -181,7 +184,7 @@ export default function HomePage() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
-            </div>
+            </RevealBlock>
           </div>
         </div>
       </section>

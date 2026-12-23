@@ -11,6 +11,11 @@ import {
 import { ArchitecturalImage } from "@/components/ArchitecturalImage";
 import { ProjectGalleryLightbox } from "@/components/ProjectGalleryLightbox";
 import { ClosingInquiryPanel } from "@/components/ClosingInquiryPanel";
+import {
+  ImageMaskReveal,
+  ParallaxMediaFrame,
+  RevealBlock,
+} from "@/components/MotionPrimitives";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -148,7 +153,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
         {/* Hero Media */}
         <div className="lx-container">
           <figure>
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-[#E5E0D5] lg:aspect-[16/9]">
+            <ParallaxMediaFrame className="aspect-[16/10] w-full rounded-[2px] bg-[#E5E0D5] lg:aspect-[16/9]">
               <ArchitecturalImage
                 src={project.hero.src}
                 alt={project.hero.alt}
@@ -164,7 +169,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                     : project.hero.category
                 }
               />
-            </div>
+            </ParallaxMediaFrame>
             {project.hero.caption ? (
               <figcaption className="mt-3 text-xs text-ink-muted sm:text-sm">
                 {project.hero.caption}
@@ -259,7 +264,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                   key={section.id}
                   className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
                 >
-                  <div
+                  <RevealBlock
                     className={`space-y-4 lg:col-span-5 ${
                       idx % 2 === 1 ? "lg:order-2" : ""
                     }`}
@@ -273,7 +278,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                     <p className="max-w-[54ch] text-base leading-relaxed text-ink-muted">
                       {section.body}
                     </p>
-                  </div>
+                  </RevealBlock>
 
                   {section.media ? (
                     <div
@@ -282,19 +287,21 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                       }`}
                     >
                       <figure>
-                        <ArchitecturalImage
-                          src={section.media.src}
-                          alt={section.media.alt}
-                          width={section.media.width}
-                          height={section.media.height}
-                          sizes="(max-width: 1024px) 100vw, 55vw"
-                          containerClassName="aspect-[4/3] w-full rounded-[2px]"
-                          badge={
-                            section.media.isPrototype
-                              ? "Prototype visualization"
-                              : undefined
-                          }
-                        />
+                        <ImageMaskReveal className="rounded-[2px]">
+                          <ArchitecturalImage
+                            src={section.media.src}
+                            alt={section.media.alt}
+                            width={section.media.width}
+                            height={section.media.height}
+                            sizes="(max-width: 1024px) 100vw, 55vw"
+                            containerClassName="aspect-[4/3] w-full rounded-[2px]"
+                            badge={
+                              section.media.isPrototype
+                                ? "Prototype visualization"
+                                : undefined
+                            }
+                          />
+                        </ImageMaskReveal>
                         {section.media.caption ? (
                           <figcaption className="mt-3 text-xs text-ink-muted">
                             {section.media.caption}

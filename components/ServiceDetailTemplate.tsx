@@ -4,6 +4,11 @@ import type { ServiceOffering } from "@/lib/types";
 import { getProjectBySlug } from "@/lib/projects";
 import { ArchitecturalImage } from "./ArchitecturalImage";
 import { ClosingInquiryPanel } from "./ClosingInquiryPanel";
+import {
+  ImageMaskReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "./MotionPrimitives";
 
 interface ServiceDetailTemplateProps {
   service: ServiceOffering;
@@ -62,7 +67,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
         {/* Opening Visual */}
         <div className="lx-container">
           <figure>
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2px] bg-[#E5E0D5]">
+            <ImageMaskReveal className="aspect-[16/9] w-full rounded-[2px] bg-[#E5E0D5]">
               <ArchitecturalImage
                 src={service.previewMedia.src}
                 alt={service.previewMedia.alt}
@@ -77,7 +82,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
                     : service.previewMedia.category
                 }
               />
-            </div>
+            </ImageMaskReveal>
             {service.previewMedia.caption ? (
               <figcaption className="mt-3 text-xs text-ink-muted sm:text-sm">
                 {service.previewMedia.caption}
@@ -152,11 +157,11 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
             How we work together
           </h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <StaggerGroup className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {service.processOverview.map((step) => (
-              <div
+              <StaggerItem
                 key={step.step}
-                className="rounded-[2px] border lx-hairline bg-paper p-6"
+                className="rounded-[2px] border lx-hairline bg-paper p-6 transition-colors duration-200 hover:border-ink/25"
               >
                 <span className="font-mono text-xs text-ink-muted">
                   {step.step}
@@ -167,9 +172,9 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                   {step.description}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </section>
 
         {/* Related Published Work */}
