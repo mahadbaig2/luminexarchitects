@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { BackToTopButton } from "./BackToTopButton";
+import { BrandLogo } from "./BrandLogo";
 
 export function SiteFooter() {
 
@@ -12,17 +13,21 @@ export function SiteFooter() {
           <div className="md:col-span-4 lg:col-span-5">
             <Link
               href="/"
-              className="inline-block text-2xl font-semibold tracking-[-0.025em] text-[#FAF8F3]"
+              aria-label={SITE_CONFIG.name}
+              className="inline-block"
             >
-              {SITE_CONFIG.name}
+              <BrandLogo variant="light" size="lg" />
             </Link>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#FAF8F3]/75">
+            <p className="mt-4 font-mono text-xs uppercase tracking-[0.16em] text-gold-light">
+              {SITE_CONFIG.motto}
+            </p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#FAF8F4]/75">
               {SITE_CONFIG.tagline}. Based in {SITE_CONFIG.location.full}.
             </p>
             <div className="mt-6">
               <Link
                 href={SITE_CONFIG.cta.href}
-                className="inline-flex items-center gap-2 rounded-[2px] border border-[#FAF8F3]/30 px-4 py-2.5 text-sm font-medium text-[#FAF8F3] transition-colors hover:bg-[#FAF8F3] hover:text-charcoal"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-gold/55 px-4 py-2.5 text-sm font-medium text-[#FAF8F4] transition-colors hover:bg-gold hover:text-charcoal"
               >
                 <span>{SITE_CONFIG.cta.label}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -7,6 +7,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { MOTION_DURATION, MOTION_EASE } from "@/lib/motion";
+import { BrandLogo } from "./BrandLogo";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -100,16 +101,10 @@ export function SiteHeader() {
         <div className="lx-container flex h-full items-center justify-between gap-6">
           <Link
             href="/"
-            className="group inline-flex items-baseline gap-2.5 text-base font-semibold tracking-[-0.02em] sm:text-lg"
+            aria-label={SITE_CONFIG.name}
+            className="group inline-flex items-center"
           >
-            <span>{SITE_CONFIG.shortName}</span>
-            <span
-              className={`font-normal transition-opacity duration-200 ${
-                isTransparent ? "text-[#FAF8F3]/80" : "text-ink-muted"
-              }`}
-            >
-              Architects
-            </span>
+            <BrandLogo variant={isTransparent ? "light" : "dark"} size="sm" />
           </Link>
 
           <nav
@@ -141,7 +136,9 @@ export function SiteHeader() {
                         duration: MOTION_DURATION.micro,
                         ease: MOTION_EASE.enter,
                       }}
-                      className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-current"
+                      className={`absolute inset-x-0 -bottom-0.5 h-[2px] ${
+                        isTransparent ? "bg-gold-light" : "bg-gold-deep"
+                      }`}
                     />
                   ) : null}
                 </Link>
@@ -154,8 +151,8 @@ export function SiteHeader() {
               href={SITE_CONFIG.cta.href}
               className={`hidden items-center gap-1.5 rounded-[2px] px-4 py-2 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] sm:inline-flex ${
                 isTransparent
-                  ? "bg-[#FAF8F3] text-charcoal hover:bg-[#EAE5DA]"
-                  : "bg-charcoal text-[#FAF8F3] hover:bg-olive-strong"
+                  ? "bg-gold text-charcoal hover:bg-gold-light"
+                  : "bg-charcoal text-[#FAF8F4] hover:bg-gold-deep"
               }`}
             >
               <span>{SITE_CONFIG.cta.label}</span>
@@ -203,9 +200,9 @@ export function SiteHeader() {
               <Link
                 href="/"
                 onClick={() => setMenuOpen(false)}
-                className="text-lg font-semibold tracking-[-0.02em]"
+                aria-label={SITE_CONFIG.name}
               >
-                {SITE_CONFIG.name}
+                <BrandLogo variant="light" size="sm" />
               </Link>
               <button
                 ref={closeBtnRef}

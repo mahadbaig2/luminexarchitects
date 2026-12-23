@@ -68,9 +68,9 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-8 lg:grid-cols-12">
             <div className="md:col-span-6 lg:col-span-9">
               {featuredProject ? (
-                <p className="lx-hero-sub mb-4 font-mono text-xs uppercase tracking-[0.16em] text-[#FAF8F3]/80">
-                  Featured — {featuredProject.title}, {featuredProject.city} (
-                  {featuredProject.plotSize})
+                <p className="lx-hero-sub mb-4 font-mono text-xs uppercase tracking-[0.16em] text-gold-light">
+                  {SITE_CONFIG.motto} — {featuredProject.title},{" "}
+                  {featuredProject.city} ({featuredProject.plotSize})
                 </p>
               ) : null}
 
@@ -92,7 +92,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-5">
                   <Link
                     href="/projects"
-                    className="inline-flex items-center gap-2 rounded-[2px] bg-[#FAF8F3] px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:bg-[#EAE5DA]"
+                    className="inline-flex items-center gap-2 rounded-[2px] bg-gold px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:bg-gold-light active:scale-[0.98]"
                   >
                     <span>Explore Projects</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

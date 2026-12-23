@@ -1,9 +1,11 @@
 export const SITE_CONFIG = {
   name: "Luminex Architects",
   shortName: "Luminex",
+  motto: "Illuminating Ideas, Building Futures",
   tagline: "Architecture, Interior Design, and 3D Visualization",
   description:
     "Luminex Architects is an architecture, interior design, and 3D visualization studio based in Bahria Town, Islamabad, Pakistan.",
+  logoPath: "/images/luminex-logo.jpg",
   location: {
     area: "Bahria Town",
     city: "Islamabad",

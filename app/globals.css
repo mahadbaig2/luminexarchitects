@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg-plaster: #f3f0e9;
-  --bg-paper: #faf8f3;
-  --bg-charcoal: #171816;
-  --bg-charcoal-soft: #21231f;
-  --ink-charcoal: #171816;
-  --ink-muted: #53564d;
-  --ink-paper: #faf8f3;
-  --ink-paper-muted: rgba(250, 248, 243, 0.74);
-  --accent-olive: #686c4d;
-  --accent-olive-strong: #55593e;
-  --border-hairline: rgba(23, 24, 22, 0.13);
-  --border-hairline-strong: rgba(23, 24, 22, 0.24);
-  --border-hairline-dark: rgba(250, 248, 243, 0.16);
+  --bg-plaster: #f4f1ea;
+  --bg-paper: #faf8f4;
+  --bg-charcoal: #121210;
+  --bg-charcoal-soft: #1b1a17;
+  --ink-charcoal: #121210;
+  --ink-muted: #54524c;
+  --ink-paper: #faf8f4;
+  --ink-paper-muted: rgba(250, 248, 244, 0.76);
+  --accent-gold: #c4932b;
+  --accent-gold-light: #d9ac4a;
+  --accent-gold-deep: #7c5911;
+  --accent-olive: #c4932b;
+  --accent-olive-strong: #7c5911;
+  --border-hairline: rgba(18, 18, 16, 0.13);
+  --border-hairline-strong: rgba(18, 18, 16, 0.25);
+  --border-hairline-dark: rgba(217, 172, 74, 0.22);
 
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
@@ -32,6 +35,9 @@
   --color-charcoal-soft: var(--bg-charcoal-soft);
   --color-ink: var(--ink-charcoal);
   --color-ink-muted: var(--ink-muted);
+  --color-gold: var(--accent-gold);
+  --color-gold-light: var(--accent-gold-light);
+  --color-gold-deep: var(--accent-gold-deep);
   --color-olive: var(--accent-olive);
   --color-olive-strong: var(--accent-olive-strong);
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
