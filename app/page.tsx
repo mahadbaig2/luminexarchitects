@@ -29,7 +29,7 @@ export default function HomePage() {
               priority
               sizes="(max-width: 767px) 100vw, 65vw"
               containerClassName="aspect-square w-full md:h-full"
-              className="object-contain md:object-cover"
+              fitClassName="object-contain md:object-cover"
             />
           </div>
         )}

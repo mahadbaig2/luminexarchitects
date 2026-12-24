@@ -14,6 +14,7 @@ interface ArchitecturalImageProps {
   className?: string;
   containerClassName?: string;
   badge?: string;
+  fitClassName?: string;
 }
 
 /**
@@ -31,6 +32,7 @@ export function ArchitecturalImage({
   className = "",
   containerClassName = "",
   badge,
+  fitClassName = "object-cover",
 }: ArchitecturalImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -48,7 +50,7 @@ export function ArchitecturalImage({
           priority={priority}
           onError={() => setHasError(true)}
           style={{ objectPosition: focalPoint }}
-          className={`h-full w-full object-cover ${className}`}
+          className={`h-full w-full ${fitClassName} ${className}`}
         />
       ) : (
         <div
