@@ -20,6 +20,7 @@ export const SITE_CONFIG = {
     phoneHref: "tel:+923466314556",
     email: "info.luminexarchitects@gmail.com",
     emailHref: "mailto:info.luminexarchitects@gmail.com",
+    facebookUrl: "https://www.facebook.com/share/1Dwh2yDN98/",
     instagramUrl: "https://www.instagram.com/info.luminexarchitects/",
     instagramHandle: "@info.luminexarchitects",
   },

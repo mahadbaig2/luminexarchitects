@@ -96,7 +96,7 @@ export default function StudioPage() {
                 Recent Updates
               </p>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Ongoing studies and project previews are shared on Instagram.
+                Ongoing studies and project previews are shared on Instagram and Facebook.
               </p>
               <a
                 href={SITE_CONFIG.contact.instagramUrl}
@@ -105,6 +105,15 @@ export default function StudioPage() {
                 className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline-offset-4 hover:underline"
               >
                 <span>{SITE_CONFIG.contact.instagramHandle}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={SITE_CONFIG.contact.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-4 mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline-offset-4 hover:underline"
+              >
+                <span>Facebook</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

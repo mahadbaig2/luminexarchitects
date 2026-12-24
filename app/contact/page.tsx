@@ -132,6 +132,23 @@ export default function ContactPage({ searchParams }: Props) {
                     </a>
                   </dd>
                 </div>
+
+                <div>
+                  <dt className="text-xs uppercase tracking-[0.1em] text-ink-muted">
+                    Facebook
+                  </dt>
+                  <dd className="mt-1">
+                    <a
+                      href={SITE_CONFIG.contact.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-ink underline-offset-4 hover:underline"
+                    >
+                      <span>Luminex Architects</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </dd>
+                </div>
               </dl>
             </div>
           </aside>
