@@ -26,8 +26,8 @@ export default function PrivacyPage() {
             </h2>
             <p className="mt-2">
               When you submit a project inquiry on our{" "}
-              <Link href="/contact" className="text-ink underline underline-offset-4">
-                Contact page
+              <Link href={SITE_CONFIG.cta.href} className="text-ink underline underline-offset-4">
+                Get a Quote page
               </Link>
               , we use your name, contact details, service selection, and any location or description you provide to review and respond to your inquiry.
             </p>

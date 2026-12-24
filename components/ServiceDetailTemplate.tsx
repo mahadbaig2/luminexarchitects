@@ -54,7 +54,7 @@ export function ServiceDetailTemplate({ service }: ServiceDetailTemplateProps) {
             </div>
             <div className="flex lg:col-span-4 lg:justify-end">
               <Link
-                href={`/contact?service=${encodeURIComponent(service.slug)}`}
+                href={`/get-a-quote?service=${encodeURIComponent(service.slug)}`}
                 className="inline-flex items-center gap-2 rounded-[2px] bg-charcoal px-5 py-3 text-sm font-medium text-[#FAF8F3] transition-colors hover:bg-olive-strong"
               >
                 <span>Inquire about {service.shortLabel}</span>

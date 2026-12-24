@@ -67,7 +67,7 @@ export default function HomePage() {
                     <span>View Projects</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                  <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-white/50 px-5 text-sm font-medium text-white transition-colors hover:bg-white/10">
+                  <Link href={SITE_CONFIG.cta.href} className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-white/50 px-5 text-sm font-medium text-white transition-colors hover:bg-white/10">
                     Get a Quote
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>

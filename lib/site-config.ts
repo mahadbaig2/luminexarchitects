@@ -34,7 +34,7 @@ export const SITE_CONFIG = {
   ] as const,
   cta: {
     label: "Get a Quote",
-    href: "/contact",
+    href: "/get-a-quote",
   },
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://luminexarchitects.vercel.app",
 } as const;

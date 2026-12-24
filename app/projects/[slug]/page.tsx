@@ -139,7 +139,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
             </div>
             <div className="flex lg:col-span-4 lg:justify-end">
               <Link
-                href={`/contact?service=${encodeURIComponent(
+                href={`/get-a-quote?service=${encodeURIComponent(
                   primaryServiceSlug
                 )}&project=${encodeURIComponent(project.slug)}`}
                 className="inline-flex items-center gap-2 rounded-[2px] bg-charcoal px-5 py-3 text-sm font-medium text-[#FAF8F3] transition-colors hover:bg-olive-strong"

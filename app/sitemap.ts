@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/construction",
     "/studio",
     "/contact",
+    "/get-a-quote",
     "/privacy",
   ];
 
