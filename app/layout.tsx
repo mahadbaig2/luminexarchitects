@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     images: [
       {
-        url: "/images/hero-3-marla-wide.jpg",
-        width: 1600,
-        height: 900,
+        url: "/images/portfolio/3-marla-front.webp",
+        width: 1254,
+        height: 1254,
         alt: "Luminex Architects — 3-Marla Residence visualization",
       },
     ],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — Architecture, Interior Design & 3D Visualization`,
     description: SITE_CONFIG.description,
-    images: ["/images/hero-3-marla-wide.jpg"],
+    images: ["/images/portfolio/3-marla-front.webp"],
   },
   alternates: {
     canonical: "/",
@@ -93,6 +93,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
+          <a
+            href={SITE_CONFIG.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Luminex Architects on WhatsApp"
+            className="fixed bottom-6 left-6 z-30 hidden min-h-11 items-center rounded-full border border-white/20 bg-charcoal px-4 text-sm font-medium text-white shadow-sm hover:bg-olive-strong lg:inline-flex"
+          >
+            WhatsApp
+          </a>
         </MotionProvider>
         <script
           type="application/ld+json"

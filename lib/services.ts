@@ -1,217 +1,109 @@
 import type { ServiceOffering } from "./types";
+import { PORTFOLIO_MEDIA } from "./portfolio-media";
 
 export const SERVICES: ServiceOffering[] = [
   {
     slug: "architecture",
     name: "Architecture",
     shortLabel: "Architecture",
-    oneLiner:
-      "Site-responsive residential planning, clear circulation, and composed exterior form built around everyday life.",
-    intro:
-      "We design residences from the plot dimensions outward—resolving room proportions, privacy, natural light, and street presence before a single foundation line is drawn.",
-    whatItAchieves:
-      "A clear, buildable architectural direction that makes every marla work harder, reduces wasted corridor space, and gives your home lasting exterior poise.",
-    scopeNote:
-      "Specific deliverable packages and drawing schedules are confirmed per project brief.",
-    scopeItems: [
-      "Site and plot-constraint analysis (setbacks, orientation, street frontage)",
-      "Functional space planning and room-to-room circulation",
-      "Exterior massing, elevation composition, and shading strategy",
-      "Daylight, ventilation, and privacy coordination",
-    ],
-    clientInputs: [
-      "Plot dimensions, location, and society/authority bylaws",
-      "Family size, room requirements, and lifestyle priorities",
-      "Approximate budget range and target timeline",
-    ],
-    clientOutputs: [
-      "Concept floor plans and spatial zoning options",
-      "Exterior elevation studies and material direction",
-      "Confirmed design package tailored to your project stage",
-    ],
+    oneLiner: "Site planning, floor plans and elevations for new homes and renovations.",
+    intro: "Develop a clear design from the site and brief through drawings agreed for the project.",
+    whatItAchieves: "Concept plans and elevations.",
+    scopeNote: "Structural and building-services engineering, surveys and authority approvals require separate appointments or an agreed scope.",
+    scopeItems: ["Site and brief review","Concept layouts, building form and elevations","Materials and architectural drawings"],
+    clientInputs: ["Site location, dimensions and access","Room requirements and priorities"],
+    clientOutputs: ["Concept plans and elevations","Design development and working drawings where agreed"],
     processOverview: [
-      {
-        step: "01",
-        title: "Brief & Plot Review",
-        description:
-          "We review your plot size, orientation, bylaws, and how your household uses each space daily.",
-      },
-      {
-        step: "02",
-        title: "Plan & Massing",
-        description:
-          "We organize circulation, light wells, and room proportions first, then shape the exterior volumes around them.",
-      },
-      {
-        step: "03",
-        title: "Design Refinement",
-        description:
-          "We test materials, facade depth, and openings through drawings and 3D views so decisions are clear before site execution.",
-      },
+      { step: "01", title: "Review the site and brief", description: "Share the plot dimensions and the rooms you need." },
+      { step: "02", title: "Develop a concept", description: "Review the floor plan and street elevation together." },
+      { step: "03", title: "Refine and document the design", description: "Confirm the design and agree which drawings are required." },
     ],
-    faqs: [
-      {
-        question: "Do I need a finalized brief before reaching out?",
-        answer:
-          "No. Many clients start with a plot size and a rough list of rooms. We help structure the brief during our initial conversation.",
-      },
-      {
-        question: "Do you work outside Islamabad?",
-        answer:
-          "Yes. While our studio is based in Bahria Town, Islamabad, we take on residential commissions across Pakistan, including our 3-marla residence in Gujranwala.",
-      },
-    ],
-    previewMedia: {
-      id: "service-arch-preview",
-      type: "image",
-      category: "photo",
-      src: "/images/service-architecture.jpg",
-      width: 1600,
-      height: 1200,
-      alt: "Architectural material threshold of warm plaster, dark aluminum mullion, and oak timber in raking daylight.",
-      caption: "Material threshold & facade proportion study (prototype visual).",
-      isPrototype: true,
-    },
-    relatedProjectSlugs: ["3-marla-residence-gujranwala"],
+    faqs: [{ question: "How is the scope agreed?", answer: "Structural and building-services engineering, surveys and authority approvals require separate appointments or an agreed scope." }],
+    previewMedia: PORTFOLIO_MEDIA["9-marla-front"],
+    relatedProjectSlugs: ["3-marla-residence-gujranwala","2-5-marla-residence-rahwali","9-marla-residence-mandyala-tegha"],
   },
   {
     slug: "interior-design",
     name: "Interior Design",
     shortLabel: "Interior Design",
-    oneLiner:
-      "Calm, tactile interiors where layout, lighting, and custom millwork support daily routines.",
-    intro:
-      "Interior architecture is more than surface finishes. We align furniture layout, ceiling planes, lighting warmth, and joinery so rooms feel cohesive and effortless to live in.",
-    whatItAchieves:
-      "Rooms with balanced scale, practical storage, glare-free lighting, and a coherent palette of stone, timber, and plaster.",
-    scopeNote:
-      "Detailed room-by-room deliverable lists are tailored to whether the project is a new build or an interior fit-out.",
-    scopeItems: [
-      "Interior spatial layout and furniture placement",
-      "Custom joinery, kitchen, and wardrobe design direction",
-      "Material, stone, timber, and surface palette curation",
-      "Ambient, task, and architectural lighting coordination",
-    ],
-    clientInputs: [
-      "Architectural floor plans or measured site dimensions",
-      "Preferred atmosphere, functional storage needs, and lifestyle notes",
-      "Target finish tier and timeline",
-    ],
-    clientOutputs: [
-      "Room-by-room layout and spatial flow studies",
-      "Material and finish direction boards",
-      "3D interior views for key living spaces prior to execution",
-    ],
+    oneLiner: "Room layouts, lighting, finishes and fitted furniture that suit daily use.",
+    intro: "Develop a coherent interior with practical layouts and a clear direction for materials, lighting and joinery.",
+    whatItAchieves: "Layouts and finish selections.",
+    scopeNote: "Electrical engineering, procurement and installation are agreed separately.",
+    scopeItems: ["Space planning and furniture layouts","Finishes, lighting intent and material selection","Kitchens, wardrobes and other fitted joinery"],
+    clientInputs: ["Floor plans or room measurements","How each room is used and what needs to change"],
+    clientOutputs: ["Layouts and finish selections","Interior elevations and joinery drawings where agreed"],
     processOverview: [
-      {
-        step: "01",
-        title: "Spatial Audit",
-        description:
-          "We evaluate room proportions, natural light direction, and everyday movement paths.",
-      },
-      {
-        step: "02",
-        title: "Material & Lighting Direction",
-        description:
-          "We establish a restrained material palette and layer natural and artificial light to define mood and function.",
-      },
-      {
-        step: "03",
-        title: "Detail & Review",
-        description:
-          "Key views and joinery intentions are reviewed together so you know how the finished rooms will feel.",
-      },
+      { step: "01", title: "Agree on room priorities", description: "Identify the rooms, priorities and existing constraints." },
+      { step: "02", title: "Coordinate layout and finishes", description: "Review furniture placement, lighting and material options." },
+      { step: "03", title: "Review the design and drawings", description: "Confirm finishes and the level of drawing detail required." },
     ],
-    faqs: [
-      {
-        question: "Can you design interiors for an already-constructed house?",
-        answer:
-          "Yes. We work on both new residences alongside architecture and standalone interior transformations.",
-      },
-    ],
-    previewMedia: {
-      id: "service-int-preview",
-      type: "image",
-      category: "photo",
-      src: "/images/service-interiors.jpg",
-      width: 1600,
-      height: 1200,
-      alt: "Contemporary residential living room with limestone floors, walnut millwork, and soft natural daylight.",
-      caption: "Interior atmosphere & joinery study (prototype visual).",
-      isPrototype: true,
-    },
-    relatedProjectSlugs: ["3-marla-residence-gujranwala"],
+    faqs: [{ question: "How is the scope agreed?", answer: "Electrical engineering, procurement and installation are agreed separately." }],
+    previewMedia: PORTFOLIO_MEDIA["interiors-08"],
+    relatedProjectSlugs: ["residential-interiors"],
   },
   {
     slug: "3d-visualization",
     name: "3D Visualization",
     shortLabel: "3D Visualization",
-    oneLiner:
-      "Photorealistic exterior and interior renders that clarify scale, materials, and light before construction.",
-    intro:
-      "Drawings alone can leave clients guessing how a facade or room will actually feel. Our 3D visualization service translates plans into accurate, atmospheric stills and walkthroughs.",
-    whatItAchieves:
-      "Confident material and lighting decisions before site work begins—reducing costly changes during construction.",
-    scopeNote:
-      "Each sample clearly distinguishes still renders from walkthrough studies. Turnaround depends on model complexity.",
-    scopeItems: [
-      "Photorealistic exterior daylight and dusk renders",
-      "Interior atmosphere, material, and lighting studies",
-      "Architectural walkthroughs for spatial clarity",
-      "Design-option comparisons for facade or finish decisions",
-    ],
-    clientInputs: [
-      "2D CAD drawings, sketches, or 3D base models",
-      "Material references, facade notes, or mood direction",
-      "Required camera angles or walkthrough focus areas",
-    ],
-    clientOutputs: [
-      "High-resolution still renders (daylight and/or dusk)",
-      "Material and lighting verification views",
-      "Optional animated walkthrough sequences",
-    ],
+    oneLiner: "Exterior and interior renders for reviewing form, materials and lighting.",
+    intro: "See how a proposal may look before work begins. Agree on views and finish options early so the images answer the right questions.",
+    whatItAchieves: "Rendered still images at agreed viewpoints and resolution.",
+    scopeNote: "Visualization scope, file formats, resolution and revision rounds are agreed in the proposal. Construction drawings are a separate deliverable.",
+    scopeItems: ["Exterior and interior still renders","Model development from supplied drawings or references","Review of material and lighting options"],
+    clientInputs: ["Plans, elevations or an existing model","Material references and preferred viewpoints"],
+    clientOutputs: ["Rendered still images at agreed viewpoints and resolution","Material or lighting variants where agreed"],
     processOverview: [
-      {
-        step: "01",
-        title: "Model & Camera Setup",
-        description:
-          "We build accurate architectural geometry from your plans and lock key human-eye camera angles.",
-      },
-      {
-        step: "02",
-        title: "Light & Material Calibration",
-        description:
-          "We test plaster, stone, timber, and glazing under realistic daylight and evening lighting.",
-      },
-      {
-        step: "03",
-        title: "Final High-Res Output",
-        description:
-          "After your review on draft views, we deliver crisp, print- and presentation-ready stills or walkthroughs.",
-      },
+      { step: "01", title: "Review the source drawings", description: "Check the drawings, model and references for the requested views." },
+      { step: "02", title: "Set camera views and materials", description: "Agree on the framing, finishes and light before producing final images." },
+      { step: "03", title: "Refine and deliver the renders", description: "Review drafts and deliver the agreed image files." },
     ],
-    faqs: [
-      {
-        question: "Can we commission 3D visualization without full architecture?",
-        answer:
-          "Yes. We provide standalone 3D visualization for homeowners, builders, and partner practices who already have 2D plans.",
-      },
+    faqs: [{ question: "How is the scope agreed?", answer: "Visualization scope, file formats, resolution and revision rounds are agreed in the proposal. Construction drawings are a separate deliverable." }],
+    previewMedia: PORTFOLIO_MEDIA["lodge-06"],
+    relatedProjectSlugs: ["lodge-design"],
+  },
+  {
+    slug: "site-supervision",
+    name: "Site Supervision",
+    shortLabel: "Site Supervision",
+    oneLiner: "Agreed site visits and design reviews at key construction stages.",
+    intro: "Discuss a site supervision appointment covering visits, sample reviews and written observations at agreed milestones.",
+    whatItAchieves: "Site notes and action items as agreed.",
+    scopeNote: "Confirm visit frequency and authority in writing. Continuous site attendance, statutory certification and structural inspection require separate arrangements.",
+    scopeItems: ["Review drawings before agreed visits","Review visible details, finishes and samples against design intent","Record observations and follow-up items"],
+    clientInputs: ["Current drawings and construction programme","Contractor contacts and proposed visit milestones"],
+    clientOutputs: ["Site notes and action items as agreed","Design clarifications within the appointment"],
+    processOverview: [
+      { step: "01", title: "Agree on attendance and scope", description: "Confirm the stages, visit frequency and responsibilities." },
+      { step: "02", title: "Review work at agreed milestones", description: "Review visible work and flag items that need design clarification." },
+      { step: "03", title: "Document observations and follow-up", description: "Share dated observations and agree who will follow up." },
     ],
-    previewMedia: {
-      id: "service-vis-preview",
-      type: "image",
-      category: "render",
-      src: "/images/service-visualization.jpg",
-      width: 1600,
-      height: 1200,
-      alt: "Photorealistic 3D architectural visualization render of a modern residence at dusk with warm interior light.",
-      caption: "3D exterior dusk visualization study (prototype visual).",
-      isPrototype: true,
-    },
-    relatedProjectSlugs: ["3-marla-residence-gujranwala"],
+    faqs: [{ question: "How is the scope agreed?", answer: "Confirm visit frequency and authority in writing. Continuous site attendance, statutory certification and structural inspection require separate arrangements." }],
+    previewMedia: { ...PORTFOLIO_MEDIA["3-marla-front"], caption: "Design reference render." },
+    relatedProjectSlugs: [],
+  },
+  {
+    slug: "construction",
+    name: "Construction Services",
+    shortLabel: "Construction Services",
+    oneLiner: "Discuss the scope, programme and responsibilities for building or fit-out work.",
+    intro: "Review which parts of the project can be delivered or coordinated, how the work would be sequenced, and what the proposal covers.",
+    whatItAchieves: "Written proposal with inclusions and exclusions.",
+    scopeNote: "Direct execution, subcontracting, construction management, fees and handover obligations are defined for each appointment.",
+    scopeItems: ["Scope and construction sequencing","Materials, suppliers and trade coordination where included","Progress, agreed changes and handover"],
+    clientInputs: ["Drawings and site information","Target programme and proposed scope"],
+    clientOutputs: ["Written proposal with inclusions and exclusions","Progress updates and handover records as agreed"],
+    processOverview: [
+      { step: "01", title: "Review the proposed works", description: "Review drawings, access and work packages." },
+      { step: "02", title: "Agree the delivery scope and programme", description: "Confirm who delivers each part of the work and how changes are approved." },
+      { step: "03", title: "Coordinate checks and handover", description: "Review progress and record outstanding items at handover." },
+    ],
+    faqs: [{ question: "How is the scope agreed?", answer: "Direct execution, subcontracting, construction management, fees and handover obligations are defined for each appointment." }],
+    previewMedia: { ...PORTFOLIO_MEDIA["interiors-16"], caption: "Design reference render." },
+    relatedProjectSlugs: [],
   },
 ];
 
-export function getServiceBySlug(slug: string): ServiceOffering | undefined {
-  return SERVICES.find((s) => s.slug === slug);
+export function getServiceBySlug(slug: string) {
+  return SERVICES.find((service) => service.slug === slug);
 }

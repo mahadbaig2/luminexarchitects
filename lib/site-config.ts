@@ -16,24 +16,24 @@ export const SITE_CONFIG = {
   },
   contact: {
     phoneDisplay: "+92 346 6314556",
+    whatsappHref: "https://wa.me/923466314556?text=Hello%20Luminex%20Architects%2C%20I%20would%20like%20to%20discuss%20a%20project.",
     phoneHref: "tel:+923466314556",
     email: "info.luminexarchitects@gmail.com",
     emailHref: "mailto:info.luminexarchitects@gmail.com",
     instagramUrl: "https://www.instagram.com/info.luminexarchitects/",
     instagramHandle: "@info.luminexarchitects",
   },
-  services: ["Architecture", "Interior Design", "3D Visualization"] as const,
+  services: ["Architecture", "Interior Design", "3D Visualization", "Site Supervision", "Construction Services"] as const,
   nav: [
+    { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
     { label: "Services", href: "/services" },
-    { label: "Studio", href: "/studio" },
+    { label: "About", href: "/studio" },
     { label: "Contact", href: "/contact" },
   ] as const,
   cta: {
-    label: "Discuss Your Project",
+    label: "Get a Quote",
     href: "/contact",
   },
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://luminexarchitects.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://luminexarchitects.vercel.app",
 } as const;
-
-export type ServiceSlug = "architecture" | "interior-design" | "3d-visualization";

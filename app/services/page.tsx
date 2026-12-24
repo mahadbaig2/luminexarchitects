@@ -8,7 +8,7 @@ import { ClosingInquiryPanel } from "@/components/ClosingInquiryPanel";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Architecture, Interior Design, and 3D Visualization services by Luminex Architects in Bahria Town, Islamabad.",
+    "Architectural design, interiors, 3D visualization, site supervision and construction services in Islamabad.",
   alternates: { canonical: "/services" },
 };
 
@@ -25,9 +25,7 @@ export default function ServicesOverviewPage() {
               Services
             </h1>
             <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-              Luminex Architects works across three connected disciplines—from
-              initial plot planning and architectural massing to interior
-              joinery and photorealistic 3D visualization.
+              Explore the work covered by each service, the information we need to get started, and the deliverables you can agree with the studio.
             </p>
           </div>
 

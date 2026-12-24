@@ -46,8 +46,8 @@ export interface Project {
   slug: string;
   title: string;
   summary: string;
-  location: string;
-  city: string;
+  location?: string;
+  city?: string;
   services: ServiceCategory[];
   type: string;
   style?: string;
@@ -84,8 +84,8 @@ export interface Project {
 }
 
 export interface ServiceOffering {
-  slug: "architecture" | "interior-design" | "3d-visualization";
-  name: ServiceCategory;
+  slug: "architecture" | "interior-design" | "3d-visualization" | "site-supervision" | "construction";
+  name: ServiceCategory | "Site Supervision" | "Construction Services";
   shortLabel: string;
   oneLiner: string;
   intro: string;
@@ -113,10 +113,7 @@ export interface InquiryFormData {
   phone?: string;
   service: string;
   city?: string;
-  plotSizeValue?: string;
-  plotSizeUnit?: "marla" | "kanal" | "sq ft" | "sq m";
   brief: string;
-  timing?: string;
   sourceProject?: string;
   website?: string; // honeypot
 }

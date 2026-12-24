@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/architecture",
     "/services/interior-design",
     "/services/3d-visualization",
+    "/services/site-supervision",
+    "/services/construction",
     "/studio",
     "/contact",
     "/privacy",

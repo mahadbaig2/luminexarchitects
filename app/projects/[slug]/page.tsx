@@ -35,11 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: project.seo?.title ?? `${project.title}, ${project.city}`,
+    title: project.seo?.title ?? `${project.title}${project.city ? `, ${project.city}` : ""}`,
     description: project.seo?.description ?? project.summary,
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
-      title: project.seo?.title ?? `${project.title}, ${project.city}`,
+      title: project.seo?.title ?? `${project.title}${project.city ? `, ${project.city}` : ""}`,
       description: project.seo?.description ?? project.summary,
       images: [
         {
@@ -66,8 +66,9 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
     project.services[0]?.toLowerCase().replace(/\s+/g, "-") || "architecture";
 
   const facts: { label: string; value: string }[] = [
-    { label: "Location", value: project.location },
+    ...(project.location ? [{ label: "Location", value: project.location }] : []),
     { label: "Type", value: project.type },
+    { label: "Media", value: "Architectural renders" },
     { label: "Services", value: project.services.join(", ") },
   ];
   if (project.plotSize) facts.push({ label: "Plot size", value: project.plotSize });
@@ -133,7 +134,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                 {project.title}
               </h1>
               <p className="mt-3 text-base text-ink-muted sm:text-lg">
-                {project.location}
+                {project.location ?? project.services.join(", ")}
               </p>
             </div>
             <div className="flex lg:col-span-4 lg:justify-end">
@@ -163,11 +164,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                 priority
                 sizes="(max-width: 768px) 100vw, 92vw"
                 containerClassName="h-full w-full"
-                badge={
-                  project.hero.isPrototype
-                    ? "Prototype concept render"
-                    : project.hero.category
-                }
+                badge="Architectural render"
               />
             </ParallaxMediaFrame>
             {project.hero.caption ? (
@@ -225,7 +222,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
             <div className="space-y-8 lg:col-span-8 lg:pl-8">
               <div>
                 <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
-                  Client Brief
+                  Project Overview
                 </h3>
                 <p className="mt-3 max-w-[64ch] text-lg leading-relaxed text-ink">
                   {project.overview.brief}
@@ -245,7 +242,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
 
               <div>
                 <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
-                  Architectural Response
+                  Design Details
                 </h3>
                 <p className="mt-3 max-w-[64ch] text-base leading-relaxed text-ink-muted">
                   {project.overview.response}

@@ -1,13 +1,8 @@
 import { NextResponse } from "next/server";
 
-const ALLOWED_SERVICES = new Set([
-  "Architecture",
-  "Interior Design",
-  "3D Visualization",
-  "I'm not sure yet",
-]);
+import { SITE_CONFIG } from "@/lib/site-config";
 
-const ALLOWED_UNITS = new Set(["marla", "kanal", "sq ft", "sq m"]);
+const ALLOWED_SERVICES = new Set<string>([...SITE_CONFIG.services, "I'm not sure yet"]);
 
 // Simple in-memory rate limiter per IP (resets on cold start)
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -59,12 +54,7 @@ export async function POST(request: Request) {
     const phone = typeof body.phone === "string" ? body.phone.trim() : "";
     const service = typeof body.service === "string" ? body.service.trim() : "";
     const city = typeof body.city === "string" ? body.city.trim() : "";
-    const plotSizeValue =
-      typeof body.plotSizeValue === "string" ? body.plotSizeValue.trim() : "";
-    const plotSizeUnit =
-      typeof body.plotSizeUnit === "string" ? body.plotSizeUnit.trim() : "";
     const brief = typeof body.brief === "string" ? body.brief.trim() : "";
-    const timing = typeof body.timing === "string" ? body.timing.trim() : "";
     const sourceProject =
       typeof body.sourceProject === "string" ? body.sourceProject.trim() : "";
 
@@ -75,12 +65,12 @@ export async function POST(request: Request) {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || email.length > 160 || !emailRegex.test(email)) {
-      fieldErrors.email = "Please enter a valid email address.";
+    if ((!email && !phone) || (email && (email.length > 160 || !emailRegex.test(email)))) {
+      fieldErrors.email = "Enter a valid email address or a WhatsApp number.";
     }
 
-    if (phone && phone.length > 32) {
-      fieldErrors.phone = "Phone number is too long.";
+    if (phone && (phone.length > 32 || !/^\+?[\d ()-]+$/.test(phone) || phone.replace(/\D/g, "").length < 7)) {
+      fieldErrors.phone = "Enter a valid WhatsApp number.";
     }
 
     if (!ALLOWED_SERVICES.has(service)) {
@@ -91,17 +81,8 @@ export async function POST(request: Request) {
       fieldErrors.city = "City or area must be under 120 characters.";
     }
 
-    if (plotSizeValue.length > 24) {
-      fieldErrors.plotSizeValue = "Plot size value is too long.";
-    }
-
-    if (plotSizeUnit && !ALLOWED_UNITS.has(plotSizeUnit)) {
-      fieldErrors.plotSizeUnit = "Please select a valid plot size unit.";
-    }
-
-    if (!brief || brief.length < 10 || brief.length > 2500) {
-      fieldErrors.brief =
-        "Please share a brief description of your project (10–2500 characters).";
+    if (brief.length > 2500) {
+      fieldErrors.brief = "Keep the project description under 2,500 characters.";
     }
 
     if (Object.keys(fieldErrors).length > 0) {
@@ -124,10 +105,6 @@ export async function POST(request: Request) {
       "Luminex Website <onboarding@resend.dev>";
     const webhookUrl = process.env.INQUIRY_WEBHOOK_URL;
 
-    const formattedPlot = plotSizeValue
-      ? `${plotSizeValue} ${plotSizeUnit || "marla"}`
-      : "Not provided";
-
     if (resendKey) {
       const textBody = [
         `New Project Inquiry — Luminex Architects`,
@@ -136,8 +113,6 @@ export async function POST(request: Request) {
         `Phone: ${phone || "Not provided"}`,
         `Service: ${service}`,
         `City / Area: ${city || "Not provided"}`,
-        `Plot Size: ${formattedPlot}`,
-        `Timing: ${timing || "Not specified"}`,
         sourceProject ? `Referenced Project: ${sourceProject}` : null,
         ``,
         `Project Brief:`,
@@ -155,7 +130,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           from: fromEmail,
           to: [toEmail],
-          reply_to: email,
+          reply_to: email || undefined,
           subject: `New Inquiry: ${service} — ${fullName}`,
           text: textBody,
         }),
@@ -194,8 +169,6 @@ export async function POST(request: Request) {
           phone,
           service,
           city,
-          plotSize: formattedPlot,
-          timing,
           sourceProject,
           brief,
           submittedAt: new Date().toISOString(),

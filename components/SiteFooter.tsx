@@ -67,6 +67,7 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-[#FAF8F3]/85">
               <li>{SITE_CONFIG.location.full}</li>
+              <li><a href={SITE_CONFIG.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a></li>
               <li>
                 <a
                   href={SITE_CONFIG.contact.phoneHref}

@@ -34,7 +34,7 @@ export function ServicesPreviewSection({
               id="services-preview-heading"
               className="mt-2 text-3xl font-medium tracking-[-0.025em] sm:text-4xl lg:text-5xl"
             >
-              Three disciplines, one studio view.
+              Design and project services
             </h2>
           </div>
           <div className="flex items-end md:col-span-3 lg:col-span-6 lg:justify-end">

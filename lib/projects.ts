@@ -1,147 +1,127 @@
 import type { Project, ServiceCategory } from "./types";
+import { PORTFOLIO_MEDIA } from "./portfolio-media";
 
-/**
- * Editable portfolio catalog.
- * Draft projects (`publicationState: "draft"`) are automatically excluded from
- * public routes, listings, filters, and sitemap.xml.
- */
 export const PROJECTS: Project[] = [
   {
     slug: "3-marla-residence-gujranwala",
     title: "3-Marla Residence",
-    summary:
-      "Modern residential architecture and compact space planning for a 3-marla plot in Gujranwala, balancing street presence, daylight, and everyday family circulation.",
-    location: "Village Jalhan, Hafizabad Road, Gujranwala, Pakistan",
+    summary: "A modern home planned for a compact plot in Gujranwala.",
+    location: "Village Jalhan, Hafizabad Road, Gujranwala",
     city: "Gujranwala",
+    plotSize: "3 marla",
     services: ["Architecture"],
     type: "Residential",
-    style: "Modern architecture",
-    plotSize: "3 marla",
-    // Optional fields omitted from public table until studio confirms:
-    // year, coveredArea, status
     publicationState: "published",
     featured: true,
     sortOrder: 1,
-    sourceUrl: "https://www.instagram.com/info.luminexarchitects/reel/DhSZ-QtgcqI/",
-    hero: {
-      id: "gujranwala-hero",
-      type: "image",
-      category: "render",
-      src: "/images/hero-3-marla-wide.jpg",
-      mobileSrc: "/images/hero-3-marla-portrait.jpg",
-      width: 1600,
-      height: 900,
-      focalPoint: "55% 45%",
-      mobileFocalPoint: "50% 40%",
-      alt: "Concept exterior visualization of a modern 3-marla residence with warm plaster massing, dark vertical screens, and recessed balcony.",
-      caption:
-        "Prototype concept visualization — awaiting final approved studio originals for the 3-Marla Residence in Gujranwala.",
-      credit: "Luminex Architects (prototype visualization)",
-      isPrototype: true,
-      sourceNote:
-        "Derived from public project brief on Instagram reel DhSZ-QtgcqI; replace with approved studio renders/photos.",
-    },
-    gallery: [
-      {
-        id: "gujranwala-exterior-portrait",
-        type: "image",
-        category: "render",
-        src: "/images/hero-3-marla-portrait.jpg",
-        width: 1200,
-        height: 1600,
-        focalPoint: "50% 42%",
-        alt: "Vertical street-facing elevation study showing compact 3-marla massing, recessed entry, and shaded upper terrace.",
-        caption:
-          "Vertical elevation study: recessed thresholds and shading screens organize a compact street frontage (prototype visualization).",
-        credit: "Luminex Architects (prototype visualization)",
-        isPrototype: true,
-      },
-      {
-        id: "gujranwala-interior-light",
-        type: "image",
-        category: "render",
-        src: "/images/project-3-marla-interior.jpg",
-        width: 1600,
-        height: 1200,
-        focalPoint: "50% 50%",
-        alt: "Compact living and circulation volume with warm plaster walls, travertine floor, and natural daylight from above.",
-        caption:
-          "Spatial circulation study: clear sightlines and vertical daylighting prevent a narrow footprint from feeling enclosed (prototype visualization).",
-        credit: "Luminex Architects (prototype visualization)",
-        isPrototype: true,
-      },
-    ],
+    hero: PORTFOLIO_MEDIA["3-marla-front"],
+    gallery: [],
     overview: {
-      brief:
-        "Design a contemporary single-family residence on a compact 3-marla plot along Hafizabad Road in Village Jalhan, Gujranwala, prioritizing practical room proportions and an understated modern elevation.",
-      constraint:
-        "A 3-marla urban plot leaves narrow frontage and tight side setbacks, making circulation efficiency, privacy from the street, and natural light penetration the primary spatial challenges.",
-      response:
-        "The design organizes living and circulation zones cleanly across the compact footprint while using recessed balcony depth, vertical screening, and warm plaster volumes to give the facade calm proportion and shade.",
+      brief: "A modern home planned for a compact plot in Gujranwala.",
+      response: "The street elevation pairs a recessed balcony with a sheltered entrance. A vertical strip of glazing and warm lighting define the frontage at dusk.",
     },
-    storySections: [
-      {
-        id: "facade-proportion",
-        eyebrow: "01 / Massing & Frontage",
-        heading: "Composed depth on a compact 3-marla frontage",
-        body: "Rather than crowding the street elevation with ornament, the facade relies on two clear architectural moves: a recessed upper terrace for shade and privacy, and vertical dark louvres that frame openings without blocking airflow.",
-        media: {
-          id: "gujranwala-story-1",
-          type: "image",
-          category: "render",
-          src: "/images/hero-3-marla-portrait.jpg",
-          width: 1200,
-          height: 1600,
-          alt: "Street elevation study of the 3-marla residence showing recessed upper terrace and vertical screens.",
-          caption: "Street elevation study — prototype visualization.",
-          isPrototype: true,
-        },
-        layout: "split",
-      },
-      {
-        id: "plan-circulation",
-        eyebrow: "02 / Plan & Light",
-        heading: "Direct circulation that preserves usable room area",
-        body: "On small residential plots, wasted corridor space quickly diminishes living rooms. Aligning the stair and primary living volume keeps movement direct and allows daylight to reach deeper into the plan.",
-        media: {
-          id: "gujranwala-story-2",
-          type: "image",
-          category: "render",
-          src: "/images/project-3-marla-interior.jpg",
-          width: 1600,
-          height: 1200,
-          alt: "Interior circulation and living study with warm plaster and daylight.",
-          caption: "Interior circulation & daylight study — prototype visualization.",
-          isPrototype: true,
-        },
-        layout: "split",
-      },
-    ],
-    serviceLinks: [
-      { label: "Architecture", href: "/services/architecture" },
-      { label: "3D Visualization", href: "/services/3d-visualization" },
-    ],
+    storySections: [],
+    serviceLinks: [{ label: "Architecture", href: "/services/architecture" }],
+    sourceUrl: "https://www.instagram.com/info.luminexarchitects/reel/DhSZ-QtgcqI/",
     approvalNotes: {
-      confirmedFields: [
-        "Title (3-Marla Residence)",
-        "Location (Village Jalhan, Hafizabad Road, Gujranwala, Pakistan)",
-        "Plot size (3 marla)",
-        "Type (Residential)",
-        "Style (Modern architecture)",
-        "Public Instagram source reel DhSZ-QtgcqI",
-      ],
-      pendingConfirmation: [
-        "Project status & design year",
-        "Covered area & floor count",
-        "Approved studio render/photo originals & cleared floor plans",
-        "Client attribution permission",
-      ],
+      confirmedFields: ["Project category and supplied render set", "Location and plot size"],
+      pendingConfirmation: ["Publication clearance", "Project year and built status"],
     },
-    seo: {
-      title: "3-Marla Residence, Gujranwala — Luminex Architects",
-      description:
-        "Modern residential architecture and compact space planning on a 3-marla plot in Village Jalhan, Hafizabad Road, Gujranwala.",
-      ogImage: "/images/hero-3-marla-wide.jpg",
+  },
+  {
+    slug: "2-5-marla-residence-rahwali",
+    title: "2.5-Marla Residence",
+    summary: "A compact residence with a narrow street frontage in Rahwali Cantt.",
+    location: "Kashmir Colony, Rahwali Cantt, Gujranwala",
+    city: "Gujranwala",
+    plotSize: "2.5 marla",
+    services: ["Architecture"],
+    type: "Residential",
+    publicationState: "published",
+    featured: false,
+    sortOrder: 2,
+    hero: PORTFOLIO_MEDIA["2-5-marla-front"],
+    gallery: [],
+    overview: {
+      brief: "A compact residence with a narrow street frontage in Rahwali Cantt.",
+      response: "The front elevation stacks tall glazing, a balcony and a roof terrace above the entrance. A dark frame gives the narrow façade a clear outline.",
+    },
+    storySections: [],
+    serviceLinks: [{ label: "Architecture", href: "/services/architecture" }],
+    approvalNotes: {
+      confirmedFields: ["Project category and supplied render set", "Location and plot size"],
+      pendingConfirmation: ["Publication clearance", "Project year and built status"],
+    },
+  },
+  {
+    slug: "9-marla-residence-mandyala-tegha",
+    title: "9-Marla Residence",
+    summary: "A residential design in Gujranwala with a warm palette and a distinctive street elevation.",
+    location: "Village Mandyala Tegha, Gujranwala",
+    city: "Gujranwala",
+    plotSize: "9 marla",
+    services: ["Architecture"],
+    type: "Residential",
+    publicationState: "published",
+    featured: false,
+    sortOrder: 3,
+    hero: PORTFOLIO_MEDIA["9-marla-front"],
+    gallery: [],
+    overview: {
+      brief: "A residential design in Gujranwala with a warm palette and a distinctive street elevation.",
+      response: "Arched windows set the rhythm of the frontage. Terracotta-toned roof tiles and a screened balcony distinguish the main façade from the outdoor seating area.",
+    },
+    storySections: [],
+    serviceLinks: [{ label: "Architecture", href: "/services/architecture" }],
+    approvalNotes: {
+      confirmedFields: ["Project category and supplied render set", "Location and plot size"],
+      pendingConfirmation: ["Publication clearance", "Project year and built status"],
+    },
+  },
+  {
+    slug: "residential-interiors",
+    title: "Residential Interiors",
+    summary: "Interior design renders covering living, dining, kitchen and private spaces.",
+
+    services: ["Interior Design"],
+    type: "Interior design",
+    publicationState: "published",
+    featured: true,
+    sortOrder: 4,
+    hero: PORTFOLIO_MEDIA["interiors-08"],
+    gallery: Object.values(PORTFOLIO_MEDIA).filter((media) => media.id.startsWith("interiors-") && media.id !== "interiors-08"),
+    overview: {
+      brief: "Interior design renders covering living, dining, kitchen and private spaces.",
+      response: "The views show how furniture layout, joinery, finishes and lighting shape different rooms. A curtain opening connects the living and dining areas in one set of views, while the kitchen study centers on an island with seating.",
+    },
+    storySections: [],
+    serviceLinks: [{ label: "Interior Design", href: "/services/interior-design" }],
+    approvalNotes: {
+      confirmedFields: ["Project category and supplied render set"],
+      pendingConfirmation: ["Publication clearance", "Project year and built status", "Title and room grouping"],
+    },
+  },
+  {
+    slug: "lodge-design",
+    title: "Lodge Design",
+    summary: "Exterior visualization of a single-storey lodge and its outdoor deck.",
+
+    services: ["3D Visualization"],
+    type: "Lodge",
+    publicationState: "published",
+    featured: true,
+    sortOrder: 5,
+    hero: PORTFOLIO_MEDIA["lodge-06"],
+    gallery: Object.values(PORTFOLIO_MEDIA).filter((media) => media.id.startsWith("lodge-") && media.id !== "lodge-06"),
+    overview: {
+      brief: "Exterior visualization of a single-storey lodge and its outdoor deck.",
+      response: "Eye-level views show the relationship between the lodge, deck and garden. Elevated views clarify the pitched roof, entry steps and glass railing.",
+    },
+    storySections: [],
+    serviceLinks: [{ label: "3D Visualization", href: "/services/3d-visualization" }],
+    approvalNotes: {
+      confirmedFields: ["Project category and supplied render set"],
+      pendingConfirmation: ["Publication clearance", "Project year and built status"],
     },
   },
 ];
@@ -176,33 +156,3 @@ export function getAvailableServiceFilters(
   }
   return Array.from(set);
 }
-
-/**
- * Manifest of media assets pending final studio delivery.
- */
-export const MEDIA_MANIFEST = [
-  {
-    key: "gujranwala-hero-wide",
-    project: "3-Marla Residence (Gujranwala)",
-    currentAsset: "/images/hero-3-marla-wide.jpg (prototype)",
-    needed: "Approved high-resolution studio exterior render or photograph (16:9+)",
-  },
-  {
-    key: "gujranwala-hero-portrait",
-    project: "3-Marla Residence (Gujranwala)",
-    currentAsset: "/images/hero-3-marla-portrait.jpg (prototype)",
-    needed: "Approved portrait crop or vertical elevation still (3:4)",
-  },
-  {
-    key: "gujranwala-walkthrough",
-    project: "3-Marla Residence (Gujranwala)",
-    currentAsset: "Poster only (reel DhSZ-QtgcqI referenced)",
-    needed: "Approved compressed MP4 walkthrough if inline video playback is desired",
-  },
-  {
-    key: "gujranwala-plans",
-    project: "3-Marla Residence (Gujranwala)",
-    currentAsset: "Omitted until cleared",
-    needed: "Cleared, readable floor plans without sensitive client identifiers",
-  },
-] as const;

@@ -29,7 +29,7 @@ export function SiteHeader() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setHeroPassed(!entry.isIntersecting);
+        setHeroPassed(entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 72));
       },
       { threshold: 0, rootMargin: "-72px 0px 0px 0px" }
     );

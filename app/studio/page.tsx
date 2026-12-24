@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { PORTFOLIO_MEDIA } from "@/lib/portfolio-media";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { ArchitecturalImage } from "@/components/ArchitecturalImage";
 import { ClosingInquiryPanel } from "@/components/ClosingInquiryPanel";
@@ -27,9 +28,7 @@ export default function StudioPage() {
               </h1>
               <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-ink-muted">
                 An architecture, interior design, and 3D visualization studio
-                based in {SITE_CONFIG.location.full}. We work with homeowners and
-                clients across Pakistan to turn plot constraints and rough
-                briefs into clear, livable spaces.
+                based in {SITE_CONFIG.location.full}. Our portfolio includes residential architecture, interior layouts and exterior visualization.
               </p>
             </div>
             <div className="flex lg:col-span-4 lg:justify-end">
@@ -46,14 +45,11 @@ export default function StudioPage() {
           <div className="mt-12 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-14">
             <div className="lg:col-span-7">
               <ArchitecturalImage
-                src="/images/service-architecture.jpg"
-                alt="Warm textured plaster, dark anodized aluminum frame, and oak timber threshold detail."
-                width={1600}
-                height={1200}
+                {...PORTFOLIO_MEDIA["interiors-11"]}
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 containerClassName="aspect-[16/10] w-full rounded-[2px]"
-                badge="Prototype material detail"
+                badge="Interior design render"
               />
             </div>
 
@@ -65,11 +61,7 @@ export default function StudioPage() {
                 Plan, light, and material before ornament.
               </h2>
               <p className="text-base leading-relaxed text-ink-muted">
-                Whether designing a compact 3-marla urban residence in
-                Gujranwala or planning an interior fit-out in Islamabad, our
-                focus stays on fundamentals: direct circulation, generous
-                daylight, honest materials, and scale that feels comfortable
-                every day.
+                On a compact plot, the position of the entrance and the way rooms connect can shape the whole plan. Inside, we consider furniture, storage, light and finishes together.
               </p>
               <p className="text-base leading-relaxed text-ink-muted">
                 By keeping architecture, interiors, and 3D visualization in one
@@ -86,8 +78,7 @@ export default function StudioPage() {
               </p>
               <p className="mt-2 text-lg font-medium">{SITE_CONFIG.location.full}</p>
               <p className="mt-1 text-sm text-ink-muted">
-                Available for residential and interior commissions across
-                Islamabad, Rawalpindi, and wider Pakistan.
+                Ask us about your project location and scope.
               </p>
             </div>
             <div>

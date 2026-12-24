@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { PORTFOLIO_MEDIA } from "@/lib/portfolio-media";
 import { ArchitecturalImage } from "./ArchitecturalImage";
 
 export function HeroToWorkTransition() {
@@ -34,15 +35,13 @@ export function HeroToWorkTransition() {
               className="space-y-6"
             >
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
-                01 / Spatial Clarity
+                Design approach
               </p>
               <h2 className="text-3xl font-medium leading-[1.12] tracking-[-0.025em] sm:text-4xl lg:text-5xl">
                 Designed around the way you live.
               </h2>
               <p className="max-w-[48ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-                Every commission begins with the realities of the site—plot
-                dimensions, daylight, privacy, and how rooms connect in daily
-                use—before shaping quiet, enduring elevations.
+                We start with the site and the people who will use it. Plot size, privacy and daylight help guide the floor plan and the building’s street elevation.
               </p>
               <div className="pt-1">
                 <Link
@@ -63,13 +62,10 @@ export function HeroToWorkTransition() {
                 className="h-[108%] w-full -translate-y-[4%]"
               >
                 <ArchitecturalImage
-                  src="/images/project-3-marla-interior.jpg"
-                  alt="Double-height living and staircase volume with warm plaster walls and natural clerestory daylight."
-                  width={1600}
-                  height={1200}
+                  {...PORTFOLIO_MEDIA["interiors-05"]}
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   containerClassName="h-full w-full"
-                  badge="Prototype interior study"
+                  badge="Interior design render"
                 />
               </motion.div>
             </div>

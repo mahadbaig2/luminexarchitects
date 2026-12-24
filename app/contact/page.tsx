@@ -39,11 +39,10 @@ export default function ContactPage({ searchParams }: Props) {
             Inquiries
           </p>
           <h1 className="mt-3 text-4xl font-medium tracking-[-0.03em] sm:text-5xl lg:text-6xl">
-            Discuss Your Project
+            Get a Quote
           </h1>
           <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-ink-muted sm:text-lg">
-            Share your plot size, city, or interior scope. Early-stage inquiries
-            are welcome even if your brief is still taking shape.
+            Tell us the type of work and where it’s planned. You can also contact the studio directly by WhatsApp, email or phone.
           </p>
         </div>
 
@@ -63,6 +62,10 @@ export default function ContactPage({ searchParams }: Props) {
               <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
                 Direct Contact
               </h2>
+
+              <a href={SITE_CONFIG.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 border lx-hairline px-4 text-sm font-medium">
+                Chat on WhatsApp <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
 
               <dl className="mt-5 space-y-5 text-sm">
                 <div>

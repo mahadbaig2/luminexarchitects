@@ -18,10 +18,6 @@ export default function PrivacyPage() {
         <h1 className="mt-3 text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
           Privacy Notice
         </h1>
-        <p className="mt-4 text-sm text-ink-muted">
-          Draft notice — confirm final retention wording with the studio owner
-          before public launch.
-        </p>
 
         <div className="mt-10 space-y-8 border-t lx-hairline pt-10 text-base leading-relaxed text-ink-muted">
           <div>
@@ -33,9 +29,7 @@ export default function PrivacyPage() {
               <Link href="/contact" className="text-ink underline underline-offset-4">
                 Contact page
               </Link>
-              , we collect the details you provide—such as your name, email
-              address, optional phone number, service interest, project city,
-              plot size, and brief—solely to review and respond to your inquiry.
+              , we use your name, contact details, service selection, and any location or description you provide to review and respond to your inquiry.
             </p>
           </div>
 

@@ -1,28 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 
-const SERVICE_OPTIONS = [
-  "Architecture",
-  "Interior Design",
-  "3D Visualization",
-  "I'm not sure yet",
-] as const;
-
-const PLOT_UNITS = ["marla", "kanal", "sq ft", "sq m"] as const;
-
-const TIMING_OPTIONS = [
-  "Ready to start now",
-  "Within 1–3 months",
-  "Planning ahead (3+ months)",
-] as const;
+const SERVICE_OPTIONS = [...SITE_CONFIG.services, "I'm not sure yet"] as const;
 
 const SLUG_TO_SERVICE: Record<string, string> = {
   architecture: "Architecture",
   "interior-design": "Interior Design",
   "3d-visualization": "3D Visualization",
+  "site-supervision": "Site Supervision",
+  construction: "Construction Services",
 };
 
 interface InquiryFormProps {
@@ -37,18 +27,14 @@ export function InquiryForm({
   sourceProjectSlug,
 }: InquiryFormProps) {
   const mappedInitialService = initialServiceSlug
-    ? SLUG_TO_SERVICE[initialServiceSlug.toLowerCase()] ?? "Architecture"
-    : "Architecture";
+    ? SLUG_TO_SERVICE[initialServiceSlug.toLowerCase()] ?? ""
+    : "";
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState(mappedInitialService);
   const [city, setCity] = useState("");
-  const [plotSizeValue, setPlotSizeValue] = useState("");
-  const [plotSizeUnit, setPlotSizeUnit] =
-    useState<(typeof PLOT_UNITS)[number]>("marla");
-  const [timing, setTiming] = useState("");
   const [brief, setBrief] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
 
@@ -61,24 +47,20 @@ export function InquiryForm({
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const statusRegionRef = useRef<HTMLDivElement>(null);
 
-  const showPlotFields =
-    service === "Architecture" || service === "I'm not sure yet";
-
   const validateClient = (): Record<string, string> => {
     const errors: Record<string, string> = {};
     if (fullName.trim().length < 2) {
       errors.fullName = "Please enter your full name.";
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.trim())) {
-      errors.email = "Please enter a valid email address.";
+    if ((!email.trim() && !phone.trim()) || (email.trim() && !emailRegex.test(email.trim()))) {
+      errors.email = "Enter a valid email address or a WhatsApp number.";
     }
     if (!SERVICE_OPTIONS.includes(service as (typeof SERVICE_OPTIONS)[number])) {
       errors.service = "Please select a service.";
     }
-    if (brief.trim().length < 10) {
-      errors.brief =
-        "Please share a short description of your project (at least 10 characters).";
+    if (phone.trim() && (!/^\+?[\d ()-]+$/.test(phone.trim()) || phone.replace(/\D/g, "").length < 7)) {
+      errors.phone = "Enter a valid WhatsApp number.";
     }
     return errors;
   };
@@ -112,9 +94,6 @@ export function InquiryForm({
           phone: phone.trim(),
           service,
           city: city.trim(),
-          plotSizeValue: showPlotFields ? plotSizeValue.trim() : "",
-          plotSizeUnit: showPlotFields ? plotSizeUnit : "",
-          timing,
           brief: brief.trim(),
           sourceProject: sourceProjectSlug || "",
           website,
@@ -177,7 +156,7 @@ export function InquiryForm({
             </h2>
             <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-ink-muted">
               {serverMessage} We review new project briefs and respond via{" "}
-              <span className="text-ink">{email}</span>.
+              <span className="text-ink">{email || phone}</span>.
             </p>
             <button
               type="button"
@@ -188,7 +167,6 @@ export function InquiryForm({
                 setEmail("");
                 setPhone("");
                 setCity("");
-                setPlotSizeValue("");
               }}
               className="mt-6 inline-flex items-center rounded-[2px] border lx-hairline px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-plaster"
             >
@@ -306,13 +284,12 @@ export function InquiryForm({
             htmlFor="field-email"
             className="block text-sm font-medium text-ink"
           >
-            Email <span aria-hidden="true">*</span>
+            Email
           </label>
           <input
             id="field-email"
             name="email"
             type="email"
-            required
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -333,18 +310,21 @@ export function InquiryForm({
             htmlFor="field-phone"
             className="block text-sm font-medium text-ink"
           >
-            Phone <span className="text-xs font-normal text-ink-muted">(optional)</span>
+            WhatsApp number
           </label>
           <input
             id="field-phone"
             name="phone"
             type="tel"
             autoComplete="tel"
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? "error-phone" : undefined}
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className="mt-2 block w-full rounded-[2px] border lx-hairline bg-plaster px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/60"
             placeholder="+92 300 0000000"
           />
+          {fieldErrors.phone && <p id="error-phone" className="mt-1.5 text-xs text-[#8B2E2E]">{fieldErrors.phone}</p>}
         </div>
 
         <div>
@@ -363,6 +343,7 @@ export function InquiryForm({
             aria-invalid={Boolean(fieldErrors.service)}
             className="mt-2 block w-full rounded-[2px] border lx-hairline bg-plaster px-3.5 py-2.5 text-base text-ink"
           >
+            <option value="">Select a service</option>
             {SERVICE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
                 {opt}
@@ -383,6 +364,7 @@ export function InquiryForm({
             id="field-city"
             name="city"
             type="text"
+            maxLength={120}
             value={city}
             onChange={(e) => setCity(e.target.value)}
             className="mt-2 block w-full rounded-[2px] border lx-hairline bg-plaster px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/60"
@@ -390,85 +372,20 @@ export function InquiryForm({
           />
         </div>
 
-        {showPlotFields ? (
-          <div>
-            <label
-              htmlFor="field-plotSizeValue"
-              className="block text-sm font-medium text-ink"
-            >
-              Plot size{" "}
-              <span className="text-xs font-normal text-ink-muted">(optional)</span>
-            </label>
-            <div className="mt-2 flex gap-2">
-              <input
-                id="field-plotSizeValue"
-                name="plotSizeValue"
-                type="text"
-                inputMode="decimal"
-                value={plotSizeValue}
-                onChange={(e) => setPlotSizeValue(e.target.value)}
-                className="block w-full rounded-[2px] border lx-hairline bg-plaster px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/60"
-                placeholder="e.g. 3, 5, 10"
-              />
-              <select
-                aria-label="Plot size unit"
-                name="plotSizeUnit"
-                value={plotSizeUnit}
-                onChange={(e) =>
-                  setPlotSizeUnit(e.target.value as (typeof PLOT_UNITS)[number])
-                }
-                className="shrink-0 rounded-[2px] border lx-hairline bg-plaster px-3 py-2.5 text-sm text-ink"
-              >
-                {PLOT_UNITS.map((unit) => (
-                  <option key={unit} value={unit}>
-                    {unit}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        ) : null}
-
-        <div className="sm:col-span-2">
-          <label
-            htmlFor="field-timing"
-            className="block text-sm font-medium text-ink"
-          >
-            Expected timing{" "}
-            <span className="text-xs font-normal text-ink-muted">(optional)</span>
-          </label>
-          <select
-            id="field-timing"
-            name="timing"
-            value={timing}
-            onChange={(e) => setTiming(e.target.value)}
-            className="mt-2 block w-full rounded-[2px] border lx-hairline bg-plaster px-3.5 py-2.5 text-base text-ink"
-          >
-            <option value="">Select a timeframe</option>
-            {TIMING_OPTIONS.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
-
         <div className="sm:col-span-2">
           <label
             htmlFor="field-brief"
             className="block text-sm font-medium text-ink"
           >
-            Project brief <span aria-hidden="true">*</span>
+            Project description <span className="text-ink-muted">(optional)</span>
           </label>
           <p id="helper-brief" className="mt-1 text-xs text-ink-muted">
-            Tell us what you are planning, your room or scope priorities, and
-            what help you need.
+            Briefly describe what you’re planning.
           </p>
           <textarea
             id="field-brief"
             name="brief"
-            required
-            rows={5}
+            rows={3}
             maxLength={2500}
             value={brief}
             onChange={(e) => setBrief(e.target.value)}
@@ -477,7 +394,7 @@ export function InquiryForm({
               fieldErrors.brief ? "helper-brief error-brief" : "helper-brief"
             }
             className="mt-2 block w-full rounded-[2px] border lx-hairline bg-plaster px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted/60"
-            placeholder="Share your plot status, approximate rooms, or visualization needs..."
+            placeholder="For example, plans and elevations for a new home."
           />
           {fieldErrors.brief ? (
             <p id="error-brief" className="mt-1.5 text-xs text-[#8B2E2E]">
@@ -489,7 +406,7 @@ export function InquiryForm({
 
       <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <p className="text-xs text-ink-muted">
-          We never share your project details with third parties.
+          We use your details to respond to your inquiry. <Link href="/privacy" className="underline">Privacy notice</Link>.
         </p>
         <button
           type="submit"
